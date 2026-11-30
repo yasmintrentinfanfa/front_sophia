@@ -1,7 +1,7 @@
 import { LIMITE_MENSAGEM_CHAT } from "@/lib/chat/limites";
-import { urlDoBack } from "@/lib/servidor/back";
 import { corpoJson } from "@/lib/servidor/repassar";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 /** Resposta longa com busca na web pode passar de 2 minutos; o mesmo teto da análise e das peças. */
 export const maxDuration = 300;
@@ -21,7 +21,7 @@ export async function POST(pedido: Request) {
 
   let res: Response;
   try {
-    res = await fetch(urlDoBack(`/chat/${encodeURIComponent(casoId)}/stream`), {
+    res = await fetchDoBack(`/chat/${encodeURIComponent(casoId)}/stream`, {
       ...corpoJson({ user_id: userId, mensagem }),
       signal: pedido.signal,
     });

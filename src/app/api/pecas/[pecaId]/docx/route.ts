@@ -1,6 +1,6 @@
-import { urlDoBack } from "@/lib/servidor/back";
 import { corpoJson, doUsuario } from "@/lib/servidor/repassar";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 type Contexto = { params: Promise<{ pecaId: string }> };
 
@@ -29,8 +29,8 @@ export async function GET(pedido: Request, contexto: Contexto) {
   const { pecaId } = await contexto.params;
 
   try {
-    const res = await fetch(
-      urlDoBack(doUsuario(`/pecas/${encodeURIComponent(casoId)}/${encodeURIComponent(pecaId)}/docx`, userId)),
+    const res = await fetchDoBack(
+      doUsuario(`/pecas/${encodeURIComponent(casoId)}/${encodeURIComponent(pecaId)}/docx`, userId),
     );
     return await repassarDocx(res);
   } catch {
@@ -50,8 +50,8 @@ export async function POST(pedido: Request, contexto: Contexto) {
   if (!texto.trim()) return Response.json({ erro: "A minuta não pode ficar vazia." }, { status: 400 });
 
   try {
-    const res = await fetch(
-      urlDoBack(`/pecas/${encodeURIComponent(casoId)}/${encodeURIComponent(pecaId)}/docx`),
+    const res = await fetchDoBack(
+      `/pecas/${encodeURIComponent(casoId)}/${encodeURIComponent(pecaId)}/docx`,
       corpoJson({ user_id: userId, texto }),
     );
     if (res.status === 405) {

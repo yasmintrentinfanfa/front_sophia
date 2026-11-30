@@ -1,5 +1,6 @@
-import { MENSAGEM_API_INDISPONIVEL, urlDoBack } from "@/lib/servidor/back";
+import { MENSAGEM_API_INDISPONIVEL } from "@/lib/servidor/back";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 type Contexto = { params: Promise<{ casoId: string }> };
 
@@ -17,7 +18,7 @@ export async function PATCH(pedido: Request, contexto: Contexto) {
   };
 
   try {
-    const res = await fetch(urlDoBack(`/casos/${encodeURIComponent(casoId)}`), {
+    const res = await fetchDoBack(`/casos/${encodeURIComponent(casoId)}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -47,8 +48,8 @@ export async function DELETE(_pedido: Request, contexto: Contexto) {
   const { casoId } = await contexto.params;
 
   try {
-    const res = await fetch(
-      `${urlDoBack(`/casos/${encodeURIComponent(casoId)}`)}?user_id=${encodeURIComponent(userId)}`,
+    const res = await fetchDoBack(
+      `/casos/${encodeURIComponent(casoId)}?user_id=${encodeURIComponent(userId)}`,
       { method: "DELETE" },
     );
     if (res.status === 204) return new Response(null, { status: 204 });

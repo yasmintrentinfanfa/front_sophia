@@ -1,8 +1,9 @@
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 
-import { MENSAGEM_API_INDISPONIVEL, urlDoBack } from "@/lib/servidor/back";
+import { MENSAGEM_API_INDISPONIVEL } from "@/lib/servidor/back";
 import { gravarUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 /**
  * Login com Google, lado do servidor do Next.
@@ -77,7 +78,7 @@ export async function entrarComGoogle(pedido: Request, rota: RotaDoBack) {
 
   const extra = rota === "/entrar/google/vincular" ? { senha: typeof corpo.senha === "string" ? corpo.senha : "" } : {};
   try {
-    const res = await fetch(urlDoBack(rota), {
+    const res = await fetchDoBack(rota, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ credencial, nonce, ...extra }),

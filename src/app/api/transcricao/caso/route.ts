@@ -1,5 +1,5 @@
-import { urlDoBack } from "@/lib/servidor/back";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 export async function GET(pedido: Request) {
   const casoId = new URL(pedido.url).searchParams.get("casoId")?.trim() ?? "";
@@ -12,8 +12,8 @@ export async function GET(pedido: Request) {
   }
 
   try {
-    const res = await fetch(
-      `${urlDoBack("/caso")}?user_id=${encodeURIComponent(userId)}&caso_id=${encodeURIComponent(casoId)}`,
+    const res = await fetchDoBack(
+      `/caso?user_id=${encodeURIComponent(userId)}&caso_id=${encodeURIComponent(casoId)}`,
     );
     const dados = await res.json().catch(() => ({}));
     return Response.json(dados, { status: res.status });

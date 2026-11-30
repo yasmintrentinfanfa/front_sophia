@@ -1,5 +1,5 @@
-import { urlDoBack } from "@/lib/servidor/back";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 /** Troca o plano da assinatura do usuário da sessão; o cartão vinculado continua o mesmo. */
 export async function POST(pedido: Request) {
@@ -15,7 +15,7 @@ export async function POST(pedido: Request) {
   }
 
   try {
-    const res = await fetch(urlDoBack("/assinatura/plano"), {
+    const res = await fetchDoBack("/assinatura/plano", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ user_id: userId, plan_id: planId }),

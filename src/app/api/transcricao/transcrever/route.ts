@@ -1,5 +1,6 @@
-import { MENSAGEM_API_INDISPONIVEL, urlDoBack } from "@/lib/servidor/back";
+import { MENSAGEM_API_INDISPONIVEL } from "@/lib/servidor/back";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 export const maxDuration = 300;
 
@@ -10,7 +11,7 @@ export async function POST(pedido: Request) {
   }
   try {
     const form = await pedido.formData();
-    const res = await fetch(urlDoBack("/transcribe"), { method: "POST", body: form });
+    const res = await fetchDoBack("/transcribe", { method: "POST", body: form });
     const dados = (await res.json().catch(() => ({}))) as { text?: string; erro?: string };
     if (!res.ok) {
       const erro =

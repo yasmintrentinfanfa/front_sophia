@@ -1,5 +1,6 @@
-import { MENSAGEM_API_INDISPONIVEL, urlDoBack } from "@/lib/servidor/back";
+import { MENSAGEM_API_INDISPONIVEL } from "@/lib/servidor/back";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 type Contexto = { params: Promise<{ casoId: string }> };
 
@@ -28,7 +29,7 @@ export async function POST(pedido: Request, contexto: Contexto) {
   form.append("arquivo", arquivo, arquivo.name);
 
   try {
-    const res = await fetch(urlDoBack("/anexar-documento"), { method: "POST", body: form });
+    const res = await fetchDoBack("/anexar-documento", { method: "POST", body: form });
     const dados = await res.json().catch(() => ({}));
     return Response.json(dados, { status: res.status });
   } catch {
