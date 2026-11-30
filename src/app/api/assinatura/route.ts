@@ -1,5 +1,5 @@
-import { urlDoBack } from "@/lib/servidor/back";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 /**
  * Assina para o usuário da sessão. O corpo nunca traz `user_id`: o dono vem do
@@ -41,7 +41,7 @@ export async function POST(pedido: Request) {
   }
 
   try {
-    const res = await fetch(urlDoBack("/assinatura"), {
+    const res = await fetchDoBack("/assinatura", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

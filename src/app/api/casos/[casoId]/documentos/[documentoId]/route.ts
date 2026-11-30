@@ -1,6 +1,6 @@
-import { urlDoBack } from "@/lib/servidor/back";
 import { doUsuario } from "@/lib/servidor/repassar";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 type Contexto = { params: Promise<{ casoId: string; documentoId: string }> };
 
@@ -13,10 +13,8 @@ export async function DELETE(_pedido: Request, contexto: Contexto) {
   if (!userId) return Response.json({ erro: "Entre na sua conta para excluir o documento." }, { status: 401 });
   const { casoId, documentoId } = await contexto.params;
   try {
-    const res = await fetch(
-      urlDoBack(
-        doUsuario(`/casos/${encodeURIComponent(casoId)}/documentos/${encodeURIComponent(documentoId)}`, userId),
-      ),
+    const res = await fetchDoBack(
+      doUsuario(`/casos/${encodeURIComponent(casoId)}/documentos/${encodeURIComponent(documentoId)}`, userId),
       { method: "DELETE" },
     );
     if (res.status === 204) return new Response(null, { status: 204 });

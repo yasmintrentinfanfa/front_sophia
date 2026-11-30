@@ -1,5 +1,6 @@
-import { MENSAGEM_API_INDISPONIVEL, urlDoBack } from "@/lib/servidor/back";
+import { MENSAGEM_API_INDISPONIVEL } from "@/lib/servidor/back";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 /** Lista os casos do usuário da sessão. O id nunca vem da query. */
 export async function GET(_pedido: Request) {
@@ -9,7 +10,7 @@ export async function GET(_pedido: Request) {
   }
 
   try {
-    const res = await fetch(`${urlDoBack("/casos")}?user_id=${encodeURIComponent(userId)}`);
+    const res = await fetchDoBack(`/casos?user_id=${encodeURIComponent(userId)}`);
     const dados = (await res.json().catch(() => ({}))) as { casos?: unknown; erro?: string };
     if (!res.ok) return Response.json(dados, { status: res.status });
     return Response.json(dados.casos ?? []);
@@ -36,7 +37,7 @@ export async function POST(pedido: Request) {
   };
 
   try {
-    const res = await fetch(urlDoBack("/casos"), {
+    const res = await fetchDoBack("/casos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

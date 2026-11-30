@@ -1,5 +1,6 @@
-import { MENSAGEM_API_INDISPONIVEL, urlDoBack } from "@/lib/servidor/back";
+import { MENSAGEM_API_INDISPONIVEL } from "@/lib/servidor/back";
 import { gravarUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 export async function POST(pedido: Request) {
   const corpo = (await pedido.json()) as { email?: string; senha?: string };
@@ -10,7 +11,7 @@ export async function POST(pedido: Request) {
   }
 
   try {
-    const res = await fetch(urlDoBack("/entrar"), {
+    const res = await fetchDoBack("/entrar", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, senha }),

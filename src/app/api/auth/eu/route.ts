@@ -1,5 +1,6 @@
-import { MENSAGEM_API_INDISPONIVEL, urlDoBack } from "@/lib/servidor/back";
+import { MENSAGEM_API_INDISPONIVEL } from "@/lib/servidor/back";
 import { apagarSessaoUsuario, idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 /** Usuário da sessão, com `account_status` para o front decidir entre assinatura e casos. */
 export async function GET() {
@@ -9,7 +10,7 @@ export async function GET() {
   }
 
   try {
-    const res = await fetch(urlDoBack(`/usuario/${encodeURIComponent(userId)}`));
+    const res = await fetchDoBack(`/usuario/${encodeURIComponent(userId)}`);
     if (res.status === 404) {
       // Conta apagada no banco: a sessão deixa de valer.
       await apagarSessaoUsuario();

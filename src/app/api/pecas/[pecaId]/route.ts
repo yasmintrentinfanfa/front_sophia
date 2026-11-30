@@ -1,6 +1,6 @@
-import { urlDoBack } from "@/lib/servidor/back";
 import { corpoJson, doUsuario, repassarJson } from "@/lib/servidor/repassar";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 type Contexto = { params: Promise<{ pecaId: string }> };
 
@@ -29,8 +29,8 @@ export async function PATCH(pedido: Request, contexto: Contexto) {
   const texto = typeof corpo.texto === "string" ? corpo.texto : "";
   if (!texto.trim()) return Response.json({ erro: "A minuta não pode ficar vazia." }, { status: 400 });
   try {
-    const res = await fetch(
-      urlDoBack(`/pecas/${encodeURIComponent(casoId)}/${encodeURIComponent(pecaId)}`),
+    const res = await fetchDoBack(
+      `/pecas/${encodeURIComponent(casoId)}/${encodeURIComponent(pecaId)}`,
       corpoJson({ user_id: userId, texto }, "PATCH"),
     );
     if (res.status === 405) {
@@ -51,8 +51,8 @@ export async function DELETE(pedido: Request, contexto: Contexto) {
   if (!casoId) return Response.json({ erro: "Informe o caso." }, { status: 400 });
   const { pecaId } = await contexto.params;
   try {
-    const res = await fetch(
-      urlDoBack(doUsuario(`/pecas/${encodeURIComponent(casoId)}/${encodeURIComponent(pecaId)}`, userId)),
+    const res = await fetchDoBack(
+      doUsuario(`/pecas/${encodeURIComponent(casoId)}/${encodeURIComponent(pecaId)}`, userId),
       { method: "DELETE" },
     );
     if (res.status === 405) {

@@ -1,5 +1,5 @@
-import { urlDoBack } from "@/lib/servidor/back";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 /** Marca a conta da sessão como cancelada. O id vem do cookie, nunca do corpo. */
 export async function POST() {
@@ -9,7 +9,7 @@ export async function POST() {
   }
 
   try {
-    const res = await fetch(urlDoBack("/conta/cancelar"), {
+    const res = await fetchDoBack("/conta/cancelar", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ user_id: userId }),

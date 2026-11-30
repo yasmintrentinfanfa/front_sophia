@@ -1,4 +1,5 @@
 import { urlDoBack } from "@/lib/servidor/back";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 /** Causa de uma falha de rede do `fetch` do Node ("fetch failed" esconde o motivo em `cause`). */
 function causaDaFalha(falha: unknown) {
@@ -35,7 +36,7 @@ export async function repassarJson(caminho: string, init: RequestInit | undefine
   const destino = urlDoBack(caminho);
   let res: Response;
   try {
-    res = await fetch(destino, init);
+    res = await fetchDoBack(caminho, init);
   } catch (erro) {
     const semQuery = destino.split("?")[0];
     return Response.json({ erro: `${falha} (sem resposta de ${semQuery}: ${causaDaFalha(erro)})` }, { status: 503 });

@@ -1,5 +1,5 @@
-import { urlDoBack } from "@/lib/servidor/back";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 export const maxDuration = 120;
 
@@ -9,7 +9,7 @@ export async function POST(pedido: Request) {
   }
   const corpo = (await pedido.json()) as { texto?: string };
   try {
-    const res = await fetch(urlDoBack("/revisar-transcricao"), {
+    const res = await fetchDoBack("/revisar-transcricao", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ texto: corpo.texto ?? "" }),

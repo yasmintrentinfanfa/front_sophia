@@ -1,5 +1,5 @@
-import { urlDoBack } from "@/lib/servidor/back";
 import { idDoUsuarioNaSessao } from "@/lib/servidor/sessao-usuario";
+import { fetchDoBack } from "@/lib/servidor/chamar-back";
 
 /** Grava na conta da sessão o aceite dos termos de uso. O id vem do cookie, nunca do corpo. */
 export async function POST() {
@@ -9,7 +9,7 @@ export async function POST() {
   }
 
   try {
-    const res = await fetch(urlDoBack("/conta/aceitar-termos"), {
+    const res = await fetchDoBack("/conta/aceitar-termos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ user_id: userId }),
